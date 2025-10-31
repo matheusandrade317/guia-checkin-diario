@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Referência Rápida para Check-in Diário</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        .content-panel {
+            transition: all 0.3s ease-out;
+        }
+        
+        .nav-button.active-n1 {
+            background-color: #10B981; /* green-600 */
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.3);
+        }
+        .nav-button.active-n2 {
+            background-color: #F59E0B; /* yellow-500 */
+            color: #1f2937; /* gray-800 */
+            box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.3);
+        }
+        .nav-button.active-n3 {
+            background-color: #EF4444; /* red-600 */
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.3);
+        }
+    </style>
+    
+    <!-- Chosen Palette: Warm Neutral (Slate) with Stoplight Accents (Green, Yellow, Red) -->
+    <!-- Application Structure Plan: A tab-based SPA. The main interaction is selecting a "Nível" (1, 2, or 3) via buttons. This hides/shows the corresponding procedural steps. This structure was chosen because it directly mimics the decision-tree logic of the source flowchart, allowing users (therapists, supervisors) to quickly access the specific protocol they need without scrolling through irrelevant information. -->
+    <!-- Visualization & Content Choices: Source: Flowchart. Goal: Organize/Inform. Viz: Interactive Tabbed Content (HTML/JS). Interaction: Click buttons to show/hide procedural 'cards'. Justification: Replicates the branching logic of the flowchart without using forbidden SVG/Mermaid. Uses Unicode icons (👤, 🧑‍🏫, 🔴) for quick role/status identification. No charts needed as the data is purely procedural. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+</head>
+<body class="bg-slate-100 text-slate-800 p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900">Guia de Referência Rápida para Check-in Diário</h1>
+        </header>
+
+        <section class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 mb-8">
+            <h2 class="text-xl font-semibold text-slate-800 mb-3">Ponto de Partida: A Triagem</h2>
+            <p class="text-slate-600 mb-4">Este protocolo é iniciado após a análise conjunta da "Parte A" (preenchida pelo Cuidador) e da "Parte B" (observação do Terapeuta). A primeira decisão é identificar se existe um alerta que modifica a sessão padrão.</p>
+            <div class="flex flex-col md:flex-row gap-4 text-center">
+                <div class="flex-1 p-4 bg-slate-50 rounded-md border border-slate-200">
+                    <span class="text-2xl">1️⃣</span>
+                    <p class="font-semibold mt-2">Cuidador Preenche</p>
+                    <p class="text-sm text-slate-500">(Parte A do Check-in de Prontidão Diária)</p>
+                </div>
+                <div class="flex-1 p-4 bg-slate-50 rounded-md border border-slate-200">
+                    <span class="text-2xl">2️⃣</span>
+                    <p class="font-semibold mt-2">Terapeuta Observa e Preenche</p>
+                    <p class="text-sm text-slate-500">(Parte B do mesmo Check-in)</p>
+                </div>
+                <div class="flex-1 p-4 bg-slate-50 rounded-md border border-slate-200">
+                    <span class="text-2xl">3️⃣</span>
+                    <p class="font-semibold mt-2">Terapeuta Define o Nível</p>
+                    <p class="text-sm text-slate-500">(Com base nas observações)</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="text-xl font-semibold text-center text-slate-800 mb-4">Selecione o Nível de Ação</h2>
+            
+            <nav class="grid grid-cols-3 gap-2 md:gap-4 mb-8">
+                <button 
+                    data-tab-target="#level-1-content" 
+                    class="nav-button active-n1 p-4 rounded-lg font-semibold text-center transition-all duration-200 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-opacity-75"
+                    aria-label="Mostrar protocolo Nível 1">
+                    🟢 Nível 1<br class="hidden md:block">(Observação)
+                </button>
+                <button 
+                    data-tab-target="#level-2-content" 
+                    class="nav-button bg-white p-4 rounded-lg font-semibold text-center text-yellow-700 transition-all duration-200 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-opacity-75"
+                    aria-label="Mostrar protocolo Nível 2">
+                    🟡 Nível 2<br class="hidden md:block">(Ajuste Terapêutico)
+                </button>
+                <button 
+                    data-tab-target="#level-3-content" 
+                    class="nav-button bg-white p-4 rounded-lg font-semibold text-center text-red-700 transition-all duration-200 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-opacity-75"
+                    aria-label="Mostrar protocolo Nível 3">
+                    🔴 Nível 3<br class="hidden md:block">(Alerta de Segurança)
+                </button>
+            </nav>
+
+            <main id="content-display">
+                <div id="level-1-content" class="content-panel bg-white p-6 rounded-lg shadow-lg border-l-4 border-green-500">
+                    <h3 class="text-2xl font-bold text-green-700 mb-3">Protocolo Nível 1: Observação</h3>
+                    <p class="text-slate-600 mb-4">Nenhum alerta significativo foi identificado. A sessão segue o plano padrão, mantendo a sensibilidade aos dados do check-in.</p>
+                    <div class="flex items-start space-x-4">
+                        <span class="text-3xl mt-1">👤</span>
+                        <div>
+                            <h4 class="font-semibold text-lg">Ação do Terapeuta</h4>
+                            <ul class="list-disc list-inside text-slate-600 mt-2 space-y-1">
+                                <li>Inicia a sessão estabelecendo o HRE Padrão.</li>
+                                <li>Procede normalmente com o plano de ensino (UniPro/SBT).</li>
+                                <li>Documenta na evolução os dados do check-in (ex: "Sono agitado") para monitorar latência ou irritabilidade.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="level-2-content" class="content-panel hidden bg-white p-6 rounded-lg shadow-lg border-l-4 border-yellow-500">
+                    <h3 class="text-2xl font-bold text-yellow-700 mb-3">Protocolo Nível 2: Ajuste Terapêutico</h3>
+                    <p class="text-slate-600 mb-6">Um alerta foi identificado (Dor, Doença, Sono, Estresse) que impacta o bem-estar. A prioridade da sessão muda de ensino para regulação.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <span class="text-3xl mt-1">👤</span>
+                            <div>
+                                <h4 class="font-semibold text-lg">Ação do Terapeuta (Imediata)</h4>
+                                <ul class="list-disc list-inside text-slate-600 mt-2 space-y-1">
+                                    <li>Comunica via rádio/pessoal: <span class="font-bold text-red-700">"ALERTA NÍVEL 3 no local [X]. Preciso do Coordenador AGORA."</span></li>
+                                    <li>Pausa TODA a atividade de ensino (SBT).</li>
+                                    <li>Foca 100% em Acolhimento, Segurança e HRE (para conforto e regulação).</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <hr class="border-slate-200">
+
+                        <div class="flex items-start space-x-4">
+                            <span class="text-3xl mt-1">🧑‍💼</span>
+                            <div>
+                                <h4 class="font-semibold text-lg">Ação do Coordenador (Fases)</h4>
+                                <ol class="list-decimal list-inside text-slate-600 mt-2 space-y-2">
+                                    <li><span class="font-semibold">Fase 1 (Ação):</span> Vai IMEDIATAMENTE à sala. Realiza documentação objetiva (factual, fotográfica se aplicável).</li>
+                                    <li><span class="font-semibold">Fase 2 (Análise):</span> Analisa o padrão de dados (Planilha de Check-in).</li>
+                                    <li><span class="font-semibold">Fase 3 (Contato):</span> Contata o cuidador (abordagem não-acusatória) e registra a resposta *verbatim*.</li>
+                                    <li><span class="font-semibold">Fase 4 (Deliberação):</span> Delibera com RTs e Diretoria.</li>
+                                    <li><span class="font-semibold">Decisão:</span> <span class="font-bold">Suspeita Fundamentada (ECA)?</span>
+                                        <ul class="list-disc list-inside ml-6 mt-1 space-y-1 text-sm">
+                                            <li><span class="font-semibold text-slate-700">NÃO:</span> Registra a deliberação e aumenta o monitoramento do caso.</li>
+                                            <li><span class="font-semibold text-red-700">SIM:</span> Inicia Fase 5.</li>
+                                        </ul>
+                                    </li>
+                                    <li><span class="font-semibold text-red-700">Fase 5 (Ação Legal/Suporte):</span>
+                                        <ul class="list-disc list-inside ml-6 mt-1 space-y-1 text-sm">
+                                            <li><span class="font-bold">⚖️ 5.1:</span> Valida com Assessoria Jurídica.</li>
+                                            <li><span class="font-bold">✍️ 5.2:</span> Redige Ofício Formal ao Conselho Tutelar.</li>
+                                            <li><span class="font-bold">🗃️ 5.3:</span> Admin protocola o Ofício no CT (guarda via).</li>
+                                            <li><span class="font-bold">🤝 5.4:</span> Dá feedback de suporte ao terapeuta e prepara a gestão de crise (contato da família).</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navButtons = document.querySelectorAll('.nav-button');
+            const contentPanels = document.querySelectorAll('.content-panel');
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetId = button.dataset.tabTarget;
+                    const targetPanel = document.querySelector(targetId);
+
+                    contentPanels.forEach(panel => {
+                        panel.classList.add('hidden');
+                    });
+                    
+                    navButtons.forEach(btn => {
+                        btn.classList.remove('active-n1', 'active-n2', 'active-n3');
+                        if (!btn.classList.contains('bg-white')) {
+                            btn.classList.add('bg-white');
+                        }
+                        if (btn.dataset.tabTarget === '#level-1-content') btn.classList.add('text-green-700');
+                        if (btn.dataset.tabTarget === '#level-2-content') btn.classList.add('text-yellow-700');
+                        if (btn.dataset.tabTarget === '#level-3-content') btn.classList.add('text-red-700');
+                    });
+
+                    targetPanel.classList.remove('hidden');
+                    
+                    button.classList.remove('bg-white');
+                    if (targetId === '#level-1-content') {
+                        button.classList.remove('text-green-700');
+                        button.classList.add('active-n1');
+                    } else if (targetId === '#level-2-content') {
+                        button.classList.remove('text-yellow-700');
+                        button.classList.add('active-n2');
+                    } else if (targetId === '#level-3-content') {
+                        button.classList.remove('text-red-700');
+                        button.classList.add('active-n3');
+                    }
+                });
+            });
+
+            document.querySelector('.nav-button[data-tab-target="#level-1-content"]').click();
+        });
+    </script>
+
+</body>
+</html>
+
+
+
